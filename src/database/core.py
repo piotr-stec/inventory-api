@@ -3,7 +3,15 @@ from sqlalchemy import create_engine
 from src.config import Settings
 
 sett = Settings()
-engine = create_engine(sett.db_url)
+
+
+def _build_engine(db_url: str):
+    if db_url.startswith("sqlite"):
+        return create_engine(db_url, connect_args={"check_same_thread": False})
+    return create_engine(db_url)
+
+
+engine = _build_engine(sett.db_url)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -23,3 +31,4 @@ def create_db():
     session = SessionLocal()
     session.commit()
     session.close()
+

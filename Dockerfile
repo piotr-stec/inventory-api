@@ -9,6 +9,7 @@ WORKDIR /app
 # set env variables
 #ENV PYTHONDONTWRITEBYTECODE 1
 #ENV PYTHONUNBUFFERED 1
+ENV PYTHONPATH=/app:/app/src
 
 # install dependencies
 COPY requirements.txt .
